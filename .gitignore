@@ -1,0 +1,13 @@
+# Archivos que no se suben al repositorio
+
+# Compilacion de .NET
+bin/
+obj/
+
+# Librerias y compilacion de la web
+node_modules/
+dist/
+
+# Archivos adjuntos que suben los usuarios
+Api/wwwroot/adjuntos/*
+!Api/wwwroot/adjuntos/LEEME.txt

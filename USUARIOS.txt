@@ -1,0 +1,34 @@
+==============================================================
+  GESTOR DE INCIDENCIAS - USUARIOS DE PRUEBA
+==============================================================
+
+Todos los usuarios tienen la misma contraseña:  123f321
+
+
+--------------------------------------------------------------
+ADMINISTRADOR
+--------------------------------------------------------------
+
+  Fernando Avila Portillo     fernandoavipo@gmail.com
+
+
+--------------------------------------------------------------
+TRABAJADORES (técnicos)
+--------------------------------------------------------------
+
+  Daniel Torres Molina        daniel.torres@infosoporte.es
+  Javier Moreno Diaz          javier.moreno@infosoporte.es
+  Laura Sanchez Gil           laura.sanchez@infosoporte.es
+  Lucia Romero Navarro        lucia.romero@infosoporte.es
+
+
+--------------------------------------------------------------
+CLIENTES
+--------------------------------------------------------------
+
+  Raul Martinez Serrano       raul@asesoriamartinez.es       Asesoria Martinez y Asociados
+  Carmen Ortega Blanco        carmen@clinicasonrisa.es       Clinica Dental Sonrisa
+  Elena Ruiz Castro           elena@construccionesruiz.es    Construcciones Ruiz SL
+  Marta Garcia Vidal          marta@frutasgarcia.es          Frutas Garcia SA
+  Pedro Lopez Ramos           pedro@tallereslopez.es         Talleres Lopez SL
+  Sergio Lopez Prieto         sergio@tallereslopez.es        Talleres Lopez SL

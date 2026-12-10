@@ -1,0 +1,6 @@
+{
+  // Permite comentarios en launchSettings.json
+  "files.associations": {
+    "**/launchSettings.json": "jsonc"
+  }
+}

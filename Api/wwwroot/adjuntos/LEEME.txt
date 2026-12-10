@@ -1,0 +1,1 @@
+Carpeta donde la API guarda los archivos adjuntos de las incidencias y los comentarios

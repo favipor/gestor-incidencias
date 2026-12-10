@@ -1,0 +1,66 @@
+# Despliegue con Docker: docker compose up -d --build
+
+name: gestor-incidencias
+
+services:
+
+  # Base de datos SQL Server
+  basedatos:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Express
+      MSSQL_SA_PASSWORD: ${CONTRASENA_SQL}
+    volumes:
+      - datos-sql:/var/opt/mssql
+    restart: unless-stopped
+
+  # Crea la base de datos con los scripts la primera vez y se apaga
+  iniciar-bd:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    depends_on:
+      - basedatos
+    environment:
+      CONTRASENA_SQL: ${CONTRASENA_SQL}
+    volumes:
+      - ./BaseDatos:/scripts:ro
+    entrypoint: ["/bin/bash", "/scripts/iniciar.sh"]
+    restart: "no"
+
+  # API en .NET
+  api:
+    build: ./Api
+    environment:
+      ConnectionStrings__Incidencias: "Server=basedatos;Database=Incidencias;User Id=sa;Password=${CONTRASENA_SQL};TrustServerCertificate=True"
+      Jwt__Clave: ${CLAVE_JWT}
+    volumes:
+      - logos:/app/wwwroot/logos
+      - adjuntos:/app/wwwroot/adjuntos
+    depends_on:
+      iniciar-bd:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # Web en React con nginx (http://localhost:8080)
+  web:
+    build: ./Web
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  # Tunel de ngrok para acceder desde internet
+  tunel:
+    image: ngrok/ngrok:latest
+    command: http --url=${DOMINIO_NGROK} web:80
+    environment:
+      NGROK_AUTHTOKEN: ${TOKEN_NGROK}
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  datos-sql:
+  logos:
+  adjuntos:
